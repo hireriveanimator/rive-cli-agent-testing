@@ -1,0 +1,33 @@
+# Copy this file to .github/workflows/rive-ci.yml in your own project.
+# Verify and test a Rive CLI project on every push and pull request.
+# --verify and --test work offline with no login.
+# Publishing needs a browser sign-in, so do that from a signed-in machine, not CI.
+name: Rive CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  RIVE_PROJECT: myproject
+
+jobs:
+  rive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rive CLI
+        run: |
+          curl -fsSL https://releases.rive.app/cli/install.sh | sh
+          echo "$HOME/.rive/bin" >> "$GITHUB_PATH"
+
+      - name: Check install
+        run: rive doctor
+
+      - name: Verify build
+        run: rive "$RIVE_PROJECT" --verify --format=json
+
+      - name: Run Luau tests
+        run: rive "$RIVE_PROJECT" --test --format=json
