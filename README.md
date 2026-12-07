@@ -2,7 +2,7 @@
 
 Ready-to-use scripts and a GitHub Actions workflow for the **Rive CLI**. Use them to let a coding agent (Claude Code, Cursor, Codex) build a Rive scene, check it with headless screenshots and data, and run the checks on every pull request.
 
-This repo goes with my article **[Rive CLI with Claude Code and Cursor: Build, Test and Ship Rive Animations from the Terminal](https://dev.to/hireriveanimator/rive-cli-with-claude-code-and-cursor-build-test-and-ship-rive-animations-from-the-terminal-9hn)** on dev.to, which explains each step in detail.
+This repo goes with my article **[Rive CLI with Claude Code and Cursor: Build, Test and Ship Rive Animations](https://hireriveanimator.com/rive-cli-claude-code/)**, which explains each step in detail.
 
 ## What's inside
 
